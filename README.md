@@ -1,11 +1,10 @@
 # Wov3 Storefront
 
-A Vite + TypeScript headless commerce demo for the Wov3 3D-printed footwear brand. The site works out of the box with static product data and optionally connects to Shopify Storefront API for live catalog and checkout.
+A Vite + React + TypeScript recreation of [wov3.com](https://www.wov3.com/) with headless Shopify checkout. The site mirrors the live Wov3 editorial design — home, collection, technology, blog, about, contact, and team pages — and connects to the Shopify Storefront API when credentials are configured.
 
 ## Quick start
 
 ```bash
-cd wov3
 npm install
 npm run dev
 ```
@@ -27,18 +26,17 @@ Copy `.env.example` to `.env.local` and fill in the values you need:
 |----------|----------|-------------|
 | `VITE_SHOPIFY_STORE_DOMAIN` | For live shop | Your Shopify store domain, e.g. `your-store.myshopify.com` |
 | `VITE_SHOPIFY_STOREFRONT_ACCESS_TOKEN` | For live shop | Storefront API public access token |
-| `VITE_OPENAI_API_KEY` | Optional | Enables GPT-powered chat instead of rule-based responses |
 
 Restart the dev server after changing env vars.
 
 ## Getting a Storefront API token
 
 1. In **Shopify Admin**, go to **Settings → Apps and sales channels → Develop apps**.
-2. Create a custom app (or use an existing one) and configure **Storefront API** scopes:
+2. Create a custom app and configure **Storefront API** scopes:
    - `unauthenticated_read_product_listings`
-   - `unauthenticated_write_checkouts` (or `unauthenticated_read_checkouts` + cart scopes for API 2024-01+)
+   - `unauthenticated_write_checkouts` (or cart scopes for API 2024-01+)
 3. Install the app on your store.
-4. Under **API credentials**, copy the **Storefront API access token**.
+4. Copy the **Storefront API access token** from API credentials.
 5. Add to `.env.local`:
 
 ```env
@@ -52,31 +50,42 @@ VITE_SHOPIFY_STOREFRONT_ACCESS_TOKEN=shpat_xxxxxxxxxxxx
 
 **Demo mode** (default — no Shopify env vars):
 
-- Products load from `src/data/wov3.data.ts`
-- "Buy Now" opens the AI chat with a product question
-- A subtle banner reads *Demo mode — add Shopify credentials to enable checkout*
+- Products use static catalog data from `src/data/site-data.ts`
+- "Shop" buttons open wov3.com product URLs or Calendly for custom pieces
+- A banner in the corner reads *Demo mode — add Shopify credentials to enable checkout*
 
 **Live shop mode** (both Shopify env vars set):
 
-- Products are fetched from Shopify Storefront API GraphQL (`/api/2024-01/graphql.json`)
-- Shopify products are mapped to the local `Product` model (WV-1 … WV-4 matching by handle/title/tags)
-- "Buy Now" creates a cart via `cartCreate` and redirects to Shopify checkout
+- Products are fetched from Shopify Storefront API
+- WV-1, WV-2, WV-3, and Custom Insoles are matched by handle/title/tags
+- "Shop this piece" creates a cart and redirects to Shopify checkout
 - Banner shows *Live shop — checkout powered by Shopify*
-
-If the API call fails or returns no products, the site falls back to static data and shows a toast notification.
 
 ## Project structure
 
 ```
 wov3/
+├── public/assets/          # Product & athlete images from wov3.com
 ├── src/
-│   ├── main.ts              # App bootstrap, product grid, checkout wiring
-│   ├── data/wov3.data.ts    # Static products & chat knowledge
-│   ├── shopify/
-│   │   ├── shopify.service.ts   # Storefront API client
-│   │   └── product-mapper.ts    # Shopify → Product mapping
-│   ├── chat/chat-agent.ts   # AI guide (OpenAI or rule-based)
-│   └── styles/main.css
+│   ├── App.tsx             # Hash routing (home, collection, technology, …)
+│   ├── components/         # Nav, Footer, LatticeLab, PromoBanner
+│   ├── data/site-data.ts   # Products, athletes, partners, features
+│   ├── pages/Pages.tsx     # All page components
+│   ├── shop/ShopProvider.tsx  # Shopify catalog + checkout
+│   └── shopify/            # Storefront API client
 ├── index.html
 └── .env.example
 ```
+
+## Shopify product matching
+
+Name your Shopify products so they match Wov3 SKUs:
+
+| SKU | Matches |
+|-----|---------|
+| WV-1 | `wv-1`, recovery slide |
+| WV-2 | `wv-2`, running shoe |
+| WV-3 | `wv-3`, massage clog |
+| CUSTOM | `wv-4`, custom insole |
+
+Handles like `wv-1`, `wv2`, `custom-insoles` all work via the product mapper.
