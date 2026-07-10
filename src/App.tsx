@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Nav, Footer, PromoBanner, LatticeLab, useScrollReveal } from './components/layout';
 import { ShopBanner, ShopToast } from './components/ShopUI';
+import { ChatWidget } from './components/ChatWidget';
 import {
   SportsPage,
   CollectionPage,
@@ -85,6 +86,7 @@ export default function App() {
       <div key={route}>{renderPage()}</div>
       <Footer onNavigate={onNavigate} />
       <LatticeLab />
+      <ChatWidget />
       <ShopToast />
     </div>
   );
