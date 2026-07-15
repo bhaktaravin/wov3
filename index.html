@@ -28,7 +28,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=139" />
+  <link rel="stylesheet" href="styles.css?v=141" />
+  <script src="ga-config.js?v=141"></script>
+  <script>
+    (function () {
+      var id = window.WOV3_GA_ID;
+      if (!id || !/^G-[A-Z0-9]+$/i.test(id)) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", id, { send_page_view: false });
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.appendChild(s);
+    })();
+  </script>
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
   <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <script>
@@ -51,13 +66,13 @@
   <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
   <script>window.__BUST = Date.now();</script>
-  <script src="routes.js?v=140"></script>
-  <script src="analytics.js?v=140"></script>
-  <script type="text/babel" data-presets="env,react" src="tweaks-panel.jsx?v=140"></script>
-  <script src="image-slot.js?v=140"></script>
-  <script type="text/babel" data-presets="env,react" src="components.jsx?v=140"></script>
-  <script type="text/babel" data-presets="env,react" src="content-pages.jsx?v=140"></script>
-  <script type="text/babel" data-presets="env,react" src="pages.jsx?v=140"></script>
-  <script type="text/babel" data-presets="env,react" src="app.jsx?v=140"></script>
+  <script src="routes.js?v=141"></script>
+  <script src="analytics.js?v=141"></script>
+  <script type="text/babel" data-presets="env,react" src="tweaks-panel.jsx?v=141"></script>
+  <script src="image-slot.js?v=141"></script>
+  <script type="text/babel" data-presets="env,react" src="components.jsx?v=141"></script>
+  <script type="text/babel" data-presets="env,react" src="content-pages.jsx?v=141"></script>
+  <script type="text/babel" data-presets="env,react" src="pages.jsx?v=141"></script>
+  <script type="text/babel" data-presets="env,react" src="app.jsx?v=141"></script>
 </body>
 </html>

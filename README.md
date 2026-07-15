@@ -34,7 +34,14 @@ python3 -m http.server 8080
 
 ## Analytics (Phase 4)
 
-`analytics.js` detects referrals from ChatGPT, Perplexity, Gemini, and Claude. Connect Google Analytics by adding gtag to `index.html` — page views and conversions fire automatically.
+1. Create a GA4 property at [analytics.google.com](https://analytics.google.com)
+2. Set your Measurement ID in `ga-config.js`:
+   ```js
+   window.WOV3_GA_ID = "G-XXXXXXXXXX";
+   ```
+3. Deploy — gtag loads automatically when a valid ID is set
+
+`analytics.js` tracks SPA page views (by path), AI referrer user properties (ChatGPT, Perplexity, Gemini, Claude), and conversion events from the feedback form.
 
 ## Domain
 
