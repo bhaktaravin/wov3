@@ -32,16 +32,19 @@ python3 -m http.server 8080
 | `/feedback` | Post-purchase survey (AI referrer tracking) |
 | `/press` | Press & media |
 
-## Analytics (Phase 4)
+## Site config (start here)
 
-1. Create a GA4 property at [analytics.google.com](https://analytics.google.com)
-2. Set your Measurement ID in `ga-config.js`:
-   ```js
-   window.WOV3_GA_ID = "G-XXXXXXXXXX";
-   ```
-3. Deploy — gtag loads automatically when a valid ID is set
+Edit **`site-config.js`** — paste your Shopify URL:
 
-`analytics.js` tracks SPA page views (by path), AI referrer user properties (ChatGPT, Perplexity, Gemini, Claude), and conversion events from the feedback form.
+```js
+shopifyUrl: "https://wov3.com",  // your live storefront
+```
+
+Marketing URL is already set to your Netlify deploy. See **[SHOPIFY-SETUP.md](./SHOPIFY-SETUP.md)** for the full GA4 linking walkthrough.
+
+## Analytics
+
+GA4 ID `G-YT7Y8VYS9C` is in `site-config.js`. Tracks SPA page views, AI referrers, and Shopify cross-domain sessions when both URLs are configured.
 
 ## Domain
 

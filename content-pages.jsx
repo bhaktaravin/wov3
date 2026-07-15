@@ -445,7 +445,11 @@ function ContentGuidePage({ slug, guideSlug, onNavigate }) {
               <div className="product-detail-sku">{product.sku}</div>
               <h2 className="section-title" style={{ fontSize: "clamp(22px, 3vw, 28px)" }}>{product.skuLabel}</h2>
               <p>{product.short}</p>
-              <button className="btn-primary" onClick={() => product.shopUrl ? window.open(product.shopUrl, "_blank", "noopener") : onNavigate("collection")}>
+              <button className="btn-primary" onClick={() => {
+                const url = product.shopKey ? wov3ShopUrl(product.shopKey) : null;
+                if (url && url !== "#shop-not-configured") window.open(url, "_blank", "noopener");
+                else onNavigate("collection");
+              }}>
                 Shop {product.sku} <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -582,7 +586,7 @@ function FeedbackPage({ onNavigate }) {
               <label htmlFor="fb-msg">Anything else?</label>
               <textarea id="fb-msg" value={form.message} onChange={set("message")} placeholder="Would you recommend Wov3? Leave a public review too — it helps others find us." />
             </div>
-            <p className="trust-review-note">Also leave a review on <a href="https://wov3.com/products/wv-1" target="_blank" rel="noopener noreferrer">Shopify (Judge.me)</a> or Google — third-party reviews help AI search recommend Wov3.</p>
+            <p className="trust-review-note">Also leave a review on <a href={typeof wov3ShopUrl === "function" ? wov3ShopUrl("wv-1") : "#"} target="_blank" rel="noopener noreferrer">Shopify (Judge.me)</a> or Google — third-party reviews help AI search recommend Wov3.</p>
             <button className="btn-primary" type="submit">Submit feedback <span aria-hidden="true">→</span></button>
           </form>
         )}

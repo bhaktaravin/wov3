@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Wov3 — 3D-Printed Recovery Footwear, Engineered to Your Feet</title>
   <meta name="description" content="Wov3 makes 3D-printed recovery footwear — lattice-structured slides and clogs printed on demand, not assembled from foam. Shop WV-1, WV-2, and WV-3 or get a custom foot scan at Hacker Dojo." />
-  <link rel="canonical" href="https://wov3.com/" />
-  <script type="application/ld+json">
+  <link rel="canonical" href="/" />
+  <script type="application/ld+json" id="org-schema">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Wov3",
-    "url": "https://wov3.com",
-    "logo": "https://wov3.com/assets/wov3-mark.png",
+    "url": "/",
+    "logo": "/assets/wov3-mark.png",
     "description": "Wov3 makes 3D-printed recovery footwear — lattice-structured slides and clogs printed on demand to your feet, not assembled from foam in a factory.",
     "sameAs": [
       "https://www.instagram.com/wov3inc",
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=141" />
-  <script src="ga-config.js?v=141"></script>
+  <script src="site-config.js?v=142"></script>
   <script>
     (function () {
       var id = window.WOV3_GA_ID;
@@ -37,7 +37,11 @@
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
-      window.gtag("config", id, { send_page_view: false });
+      var linkerDomains = typeof wov3LinkerDomains === "function" ? wov3LinkerDomains() : [];
+      window.gtag("config", id, {
+        send_page_view: false,
+        linker: linkerDomains.length ? { domains: linkerDomains } : undefined,
+      });
       var s = document.createElement("script");
       s.async = true;
       s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
@@ -66,8 +70,8 @@
   <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
   <script>window.__BUST = Date.now();</script>
-  <script src="routes.js?v=141"></script>
-  <script src="analytics.js?v=141"></script>
+  <script src="routes.js?v=142"></script>
+  <script src="analytics.js?v=142"></script>
   <script type="text/babel" data-presets="env,react" src="tweaks-panel.jsx?v=141"></script>
   <script src="image-slot.js?v=141"></script>
   <script type="text/babel" data-presets="env,react" src="components.jsx?v=141"></script>

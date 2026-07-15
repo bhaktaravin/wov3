@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://wov3.com/sitemap.xml
+Sitemap: https://fascinating-clafoutis-b7be56.netlify.app/sitemap.xml

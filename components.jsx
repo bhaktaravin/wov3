@@ -95,7 +95,7 @@ const PRODUCTS = [
     tagline: "Everyday slip-on recovery",
     name: "Premium Recovery Footwear",
     image: "assets/wv1-side.webp",
-    shopUrl: "https://wov3.com/products/wv-1",
+    shopKey: "wv-1",
     short: "Wov3 lattice slides engineered for post-training pressure relief and rapid recovery.",
     long: "The WV-1 Recovery Slide pairs a tuned 3D-printed lattice with anatomical contouring to relieve plantar pressure after training. Designed to be worn in the locker room, the recovery suite, or anywhere your body needs to reset.",
     answerBlock: "The WV-1 is Wov3's everyday recovery slide — a 3D-printed TPU lattice slip-on that disperses plantar pressure across 14,000+ micro-cells after training, instead of compressing like foam. At 212 g (size 9), it's built for locker rooms, travel, and daily wear.",
@@ -135,7 +135,7 @@ const PRODUCTS = [
     tagline: "Performance recovery slip-on",
     name: "Versatile Performance Design",
     image: "assets/wv2.jpg?v=2",
-    shopUrl: "https://wov3.com/products/wv2",
+    shopKey: "wv2",
     short: "Versatile 3D-printed slip-ons with a responsive lattice midsole for daily wear and active recovery.",
     long: "WV-2 pairs Wov3 micro-lattice geometry with a streamlined slip-on upper for all-day versatility. The responsive TPU sole holds its shape through daily mileage — from morning errands to post-training cooldown.",
     answerBlock: "The WV-2 is Wov3's performance recovery slip-on — a 3D-printed TPU lattice shoe at 248 g (size 9) with a 6 mm drop, built for versatile daily wear and active recovery without the compression decay of foam midsoles.",
@@ -174,7 +174,7 @@ const PRODUCTS = [
     tagline: "Recovery + massage footbed",
     name: "Acupressure Recovery Technology",
     image: "assets/wv3-massage-clog.webp",
-    shopUrl: "https://wov3.com/products/wv-3",
+    shopKey: "wv-3",
     short: "Textured stimulation nodes inspired by acupressure principles for parasympathetic recovery.",
     long: "Each Massage Clog footbed is mapped with stimulation nodes positioned along key reflexology zones. Slip them on after a long day to ease tension, lower stress response, and signal the body that it's safe to recover.",
     answerBlock: "The WV-3 is Wov3's massage recovery clog — a 3D-printed slip-on with acupressure-inspired stimulation nodes mapped to reflexology zones, plus an open TPU lattice sole at 186 g (size 9) for all-day parasympathetic recovery.",
@@ -220,6 +220,7 @@ const PRODUCTS = [
     ],
     short: "Scanned, modeled, and printed to your arch profile for tailored biomechanical alignment.",
     long: "Scanning captures the geometry of your foot in seconds. We model the lattice density to your gait, then print a tailored insole that adapts to your arch, balance, and force transfer needs.",
+    shopKey: "custom-insoles",
     specs: [
       ["Material", "Custom Lattice"],
       ["Process", "3D Scan + Print"],
@@ -348,8 +349,12 @@ function ProductAeoDetail({ product, onNavigate }) {
         <ul className="spec-list">
           {product.specs.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span></li>)}
         </ul>
-        <button className="btn-primary" onClick={() => product.shopUrl ? window.open(product.shopUrl, "_blank", "noopener") : window.openCalendly()}>
-          {product.shopUrl ? "Shop " + product.sku : "Request this piece"} <span aria-hidden="true">→</span>
+        <button className="btn-primary" onClick={() => {
+          const url = product.shopKey ? wov3ShopUrl(product.shopKey) : null;
+          if (url && url !== "#shop-not-configured") window.open(url, "_blank", "noopener");
+          else window.openCalendly();
+        }}>
+          {product.shopKey ? "Shop " + product.sku : "Request this piece"} <span aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -437,7 +442,7 @@ function TrustSection({ onNavigate }) {
         </div>
       </div>
       <div className="trust-actions reveal">
-        <a className="btn-ghost" href="https://wov3.com/products/wv-1" target="_blank" rel="noopener noreferrer">
+        <a className="btn-ghost" href={typeof wov3ShopUrl === "function" ? wov3ShopUrl("wv-1") : "#"} target="_blank" rel="noopener noreferrer">
           Leave a Shopify review <span aria-hidden="true">→</span>
         </a>
         <button className="btn-ghost" onClick={() => onNavigate("feedback")}>

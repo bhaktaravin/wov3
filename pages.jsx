@@ -192,7 +192,7 @@ function SportsPage({ onNavigate }) {
             <div className="sports-chapter-cta">
               <a
                 className="btn-primary"
-                href="https://wov3.com/products/wv-1"
+                href={typeof wov3ShopUrl === "function" ? wov3ShopUrl("wv-1") : "#"}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -269,7 +269,7 @@ function SportsPage({ onNavigate }) {
               <li key={k}><b>{k}</b><span>{v}</span></li>
               )}
               </ul>
-              <a className="btn-primary" href="https://wov3.com/products/custom-insoles" target="_blank" rel="noopener noreferrer">
+              <a className="btn-primary" href={typeof wov3ShopUrl === "function" ? wov3ShopUrl("custom-insoles") : "#"} target="_blank" rel="noopener noreferrer">
                 Shop now <span aria-hidden="true">→</span>
               </a>
             </div>
