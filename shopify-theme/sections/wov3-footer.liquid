@@ -1,0 +1,52 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="{{ routes.root_url }}">
+          <img class="brand-mark-img" src="{{ 'wov3-mark.png' | asset_url }}" alt="Wov3 mark" width="40" height="40">
+          <span class="brand-name">Wov3<sup>™</sup></span>
+        </a>
+        <p class="footer-bio">
+          <strong>Our mission</strong><br>
+          We help people understand their feet — then build the recovery footwear and custom insoles their body actually needs, scanned and shaped to how they move.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a class="link" href="{{ routes.all_products_collection_url }}">Shop</a></li>
+          <li><a class="link" href="/pages/technology">Technology</a></li>
+          <li><a class="link" href="/pages/fit-scanning">Fit & Scanning</a></li>
+          <li><a class="link" href="/pages/faq">FAQ</a></li>
+          <li><a class="link" href="/pages/guides">Buyer guides</a></li>
+          <li><a class="link" href="/pages/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a class="link" href="/pages/wholesale">Wholesale & Partners</a></li>
+          <li><a class="link" href="/pages/feedback">Post-purchase feedback</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a class="link" href="mailto:Lhu@wov3.com">Lhu@wov3.com</a></li>
+          <li><a class="link" href="https://www.instagram.com/wov3inc" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="link" href="https://www.linkedin.com/company/wov3/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ 'now' | date: '%Y' }} Wov3 Studio. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

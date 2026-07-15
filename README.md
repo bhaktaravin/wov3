@@ -1,8 +1,24 @@
 # Wov3 Marketing Site
 
-Static React site for [wov3.com](https://wov3.com) — AEO-optimized recovery footwear brand site with buyer guides, product pages, and B2B wholesale.
+Static React site + **Shopify theme** for one-domain production.
 
-## Deploy on Netlify
+| Deploy target | Guide | URL |
+|---------------|-------|-----|
+| **Production (one domain)** | [ONE-DOMAIN.md](./ONE-DOMAIN.md) | `wov3.com` on Shopify |
+| **Staging** | [README](#deploy-on-netlify) below | Netlify preview |
+
+## One domain on Shopify (recommended)
+
+```bash
+npm install
+npm run assets:copy
+npx shopify auth login
+npm run shopify:push
+```
+
+Then publish the theme and point `wov3.com` to Shopify. See **[ONE-DOMAIN.md](./ONE-DOMAIN.md)**.
+
+## Deploy on Netlify (staging)
 
 1. Connect this repo in [Netlify](https://app.netlify.com)
 2. Build settings (auto-detected from `netlify.toml`):

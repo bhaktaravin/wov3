@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "wov3-main-collection" }
+  },
+  "order": ["main"]
+}

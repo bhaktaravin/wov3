@@ -1,0 +1,14 @@
+{
+  "name": "wov3-site",
+  "private": true,
+  "scripts": {
+    "shopify:dev": "shopify theme dev --path shopify-theme",
+    "shopify:push": "shopify theme push --path shopify-theme",
+    "shopify:pull": "shopify theme pull --path shopify-theme",
+    "assets:copy": "cp styles.css shopify-theme/assets/wov3-styles.css && cp -R assets/* shopify-theme/assets/ 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^3.84.0",
+    "@shopify/theme": "^3.58.0"
+  }
+}

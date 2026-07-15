@@ -1,0 +1,41 @@
+<section class="container home-answer-section">
+  <div class="home-product-trio">
+    {% assign featured_handles = "wv-1,wv2,wv-3" | split: "," %}
+    {% for handle in featured_handles %}
+      {% assign product = all_products[handle] %}
+      {% if product != blank %}
+        <article class="home-product-card">
+          <a href="{{ product.url }}">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}" loading="lazy" width="600" height="450">
+            {% endif %}
+          </a>
+          <div class="home-product-card-body">
+            <div class="home-product-card-sku">{{ product.title }}</div>
+            <h3>{{ product.type | default: product.title }}</h3>
+            <p>{{ product.description | strip_html | truncate: 120 }}</p>
+            <a class="btn-ghost" href="{{ product.url }}">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="home-why-lattice">
+    <h2 class="section-title">Why printed lattice <em>beats foam.</em></h2>
+    <ul class="home-why-list">
+      <li><b>Pressure dispersed, not absorbed</b> — 14,000+ micro-cells spread force across the sole; −38% peak plantar pressure vs. EVA in lab testing.</li>
+      <li><b>Always returns</b> — TPU lattice holds rebound for thousands of miles. Foam loses up to 50% of its bounce in six months.</li>
+      <li><b>Printed on demand</b> — no molds, no deadstock. Single-piece TPU is grind-and-recycle at end of life.</li>
+    </ul>
+    <a class="btn-ghost" href="/pages/technology">Explore HALS 3D printing <span aria-hidden="true">→</span></a>
+    <a class="btn-ghost" href="/pages/guides" style="margin-left:12px">Browse buyer guides <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home products",
+  "settings": []
+}
+{% endschema %}

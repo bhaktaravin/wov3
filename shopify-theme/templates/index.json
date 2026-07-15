@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "hero": { "type": "wov3-home-hero" },
+    "products": { "type": "wov3-home-products" },
+    "trust": { "type": "wov3-home-trust" }
+  },
+  "order": ["hero", "products", "trust"]
+}

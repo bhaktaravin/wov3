@@ -1,0 +1,37 @@
+<section class="container page-head">
+  <h1 class="page-head-title">{{ page.title }}</h1>
+</section>
+<section class="container guide-body" style="padding-bottom:64px;max-width:720px;">
+  {% case page.handle %}
+  {% when 'technology' %}
+    <p class="aeo-answer-block">Wov3 uses HALS (High Area Lateral Speed) 3D printing to build open-cell TPU lattice soles layer by layer — 14,000+ micro-cells per pair, single-piece construction, printed only after you order.</p>
+    <h2>Printed lattice. Not molded foam.</h2>
+    <p>Open-cell TPU lattice returns after every step and reduces peak plantar pressure by 38% vs. EVA in lab testing. On-demand printing eliminates overstock.</p>
+  {% when 'fit-scanning' %}
+    <p class="aeo-answer-block">Walk in to Hacker Dojo in Mountain View for a 2-minute structured-light foot scan. We match you to the right Wov3 model or tune custom insoles to your gait.</p>
+    <p><strong>Hacker Dojo</strong><br>855 Maude Ave<br>Mountain View, CA 94043<br>Mon–Fri · 09:00–18:00</p>
+    <a class="btn-primary" href="https://calendly.com/lhu-wov3/30min" target="_blank" rel="noopener">Book a fitting <span aria-hidden="true">→</span></a>
+  {% when 'faq' %}
+    <p class="aeo-answer-block">Answers to common questions about Wov3 recovery footwear — sizing, materials, shipping, scanning, and wholesale.</p>
+    <p>See the full FAQ content in the Netlify/React site at <code>/faq</code> — copy remaining answers into this page in Shopify Admin, or link to buyer guides at <a href="/pages/guides">/pages/guides</a>.</p>
+  {% when 'wholesale' %}
+    <p class="aeo-answer-block">Wov3 offers wholesale programs for gyms, recovery studios, hotels, and spas — MOQs from 24 pairs, on-demand printing, optional co-branding.</p>
+    <p>Email <a href="mailto:Lhu@wov3.com">Lhu@wov3.com</a> with your organization, estimated volume, and timeline for a line sheet.</p>
+  {% when 'guides' %}
+    <p class="aeo-answer-block">Buyer guides for recovery footwear — use cases, comparisons, and best-of roundups. Import full guide content from the repo's <code>content-pages.jsx</code> as individual Shopify pages over time.</p>
+  {% when 'about' %}
+    <p class="aeo-answer-block">Wov3 didn't start in a boardroom. It started in a lab, on a track, and in the recovery rooms of college athletes who couldn't find footwear that understood what their feet had been through.</p>
+  {% when 'contact' %}
+    <p class="aeo-answer-block">Tell us how you move — we'll route you to the right Wov3 model or book you a scan at Hacker Dojo.</p>
+    <p>Email <a href="mailto:Lhu@wov3.com">Lhu@wov3.com</a> or <a href="https://calendly.com/lhu-wov3/30min" target="_blank" rel="noopener">book on Calendly</a>.</p>
+  {% else %}
+    <div class="rte">{{ page.content }}</div>
+  {% endcase %}
+</section>
+
+{% schema %}
+{
+  "name": "Marketing page",
+  "settings": []
+}
+{% endschema %}

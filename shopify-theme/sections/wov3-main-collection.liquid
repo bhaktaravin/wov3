@@ -1,0 +1,35 @@
+<section class="container page-head">
+  <div class="page-head-eyebrow">Shop · Wov3 Recovery Footwear</div>
+  <h1 class="page-head-title">Three models.<br>One <em>recovery system.</em></h1>
+  <p class="aeo-answer-block">
+    Wov3 sells three 3D-printed recovery models — WV-1 for post-training relief, WV-2 for versatile daily wear, and WV-3 for massage footbed recovery. Each uses an open-cell TPU lattice printed on demand.
+  </p>
+</section>
+
+<section class="container">
+  <div class="collection-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;padding-bottom:64px;">
+    {% for product in collection.products %}
+      <article class="home-product-card">
+        <a href="{{ product.url }}">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}" loading="lazy" width="600" height="450">
+          {% endif %}
+        </a>
+        <div class="home-product-card-body">
+          <div class="home-product-card-sku">{{ product.vendor }}</div>
+          <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+          <p>{{ product.description | strip_html | truncate: 100 }}</p>
+          <p><strong>{{ product.price | money }}</strong></p>
+          <a class="btn-primary" href="{{ product.url }}">View product <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Wov3",
+    "theme_version": "1.0.0",
+    "theme_author": "Wov3 Studio",
+    "theme_documentation_url": "https://github.com/bhaktaravin/wov3",
+    "theme_support_url": "mailto:Lhu@wov3.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo mark"
+      },
+      {
+        "type": "text",
+        "id": "promo_text",
+        "label": "Promo banner text",
+        "default": "3D-printed recovery footwear — printed to your feet, not assembled in a factory."
+      }
+    ]
+  },
+  {
+    "name": "Analytics",
+    "settings": [
+      {
+        "type": "text",
+        "id": "ga_measurement_id",
+        "label": "GA4 Measurement ID",
+        "default": "G-YT7Y8VYS9C"
+      }
+    ]
+  },
+  {
+    "name": "Calendly",
+    "settings": [
+      {
+        "type": "url",
+        "id": "calendly_url",
+        "label": "Calendly booking URL"
+      }
+    ]
+  }
+]

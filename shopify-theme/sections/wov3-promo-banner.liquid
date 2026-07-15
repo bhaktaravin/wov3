@@ -1,0 +1,26 @@
+<div class="promo-banner" role="region" aria-label="Wov3 value proposition">
+  <div class="promo-banner-inner">
+    <span class="promo-banner-text">
+      <strong>3D-printed recovery footwear</strong>
+      <em class="promo-banner-sub"> — {{ section.settings.text }}</em>
+    </span>
+    <a class="promo-banner-cta" href="{{ routes.all_products_collection_url }}">
+      Shop the collection <span aria-hidden="true">→</span>
+    </a>
+    <button class="promo-banner-close" type="button" aria-label="Dismiss banner" data-promo-close>×</button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Promo banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Subtext",
+      "default": "printed to your feet, not assembled in a factory."
+    }
+  ]
+}
+{% endschema %}

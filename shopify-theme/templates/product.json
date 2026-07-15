@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "wov3-main-product" }
+  },
+  "order": ["main"]
+}

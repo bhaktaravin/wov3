@@ -1,0 +1,32 @@
+<section class="container">
+  <article class="product-detail product-detail--aeo">
+    <div class="product-detail-media">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title }}" width="900" height="1125" loading="eager">
+      {% endif %}
+    </div>
+    <div>
+      <div class="product-detail-sku">{{ product.vendor }} · {{ product.type }}</div>
+      <h1 class="product-detail-title">{{ product.title }}</h1>
+      {% if product.description != blank %}
+        <p class="aeo-answer-block">{{ product.description | strip_html | truncate: 280 }}</p>
+      {% endif %}
+      <p class="product-detail-body">{{ product.description }}</p>
+      <p class="product-detail-audience"><b>Price:</b> {{ product.selected_or_first_available_variant.price | money }}</p>
+
+      {% form 'product', product, id: 'wov3-product-form' %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" name="add" class="btn-primary" {% unless product.available %}disabled{% endunless %}>
+          {% if product.available %}Add to cart{% else %}Sold out{% endif %} <span aria-hidden="true">→</span>
+        </button>
+      {% endform %}
+    </div>
+  </article>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+<section class="sports-hero">
+  <div class="sports-hero-media">
+    <img src="{{ 'athlete-bree-bates.png' | asset_url }}" alt="Athlete recovery" width="1200" height="800" loading="eager">
+    <div class="sports-hero-grade"></div>
+  </div>
+  <div class="sports-hero-overlay container">
+    <div class="sports-hero-eyebrow">
+      <span class="sports-hero-edition">Chapter 00</span>
+      <span class="sports-hero-divider"></span>
+      <span>Athlete Recovery — Spring '26</span>
+    </div>
+    <h1 class="sports-hero-title">
+      3D-printed recovery<br>
+      <em>footwear, engineered to your feet.</em>
+    </h1>
+    <p class="sports-hero-sub">
+      Wov3 makes recovery slides and clogs with open-cell TPU lattices — printed on demand,
+      not molded from foam. Three models for post-training relief, daily performance, and massage recovery.
+    </p>
+    <div class="sports-hero-cta">
+      <a class="btn-primary" href="{{ routes.all_products_collection_url }}">Shop the collection <span aria-hidden="true">→</span></a>
+      <a class="btn-ghost" href="/pages/fit-scanning">Get a foot scan</a>
+    </div>
+    <div class="sports-hero-meta">
+      <div><b>14k+</b><span>Micro-cells per pair</span></div>
+      <div><b>−38%</b><span>Peak plantar pressure vs. EVA</span></div>
+      <div><b>30+</b><span>Pro & semi-pro athletes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="container home-answer-section">
+  <p class="aeo-answer-block">
+    Wov3 is a recovery footwear brand that 3D-prints open-cell TPU lattice slides and clogs on demand — dispersing pressure across 14,000+ micro-cells per pair instead of compressing like foam. Three models cover post-training relief (WV-1), versatile daily wear (WV-2), and massage recovery (WV-3).
+  </p>
+  <p class="last-updated">Last updated: July 15, 2026</p>
+</section>
+
+{% schema %}
+{
+  "name": "Home hero",
+  "settings": []
+}
+{% endschema %}

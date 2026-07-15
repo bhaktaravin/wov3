@@ -1,0 +1,52 @@
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="Wov3 home">
+      {% if section.settings.logo != blank %}
+        <img class="brand-mark-img" src="{{ section.settings.logo | image_url: width: 80 }}" alt="Wov3 mark" width="40" height="40">
+      {% else %}
+        <img class="brand-mark-img" src="{{ 'wov3-mark.png' | asset_url }}" alt="Wov3 mark" width="40" height="40">
+      {% endif %}
+      <span class="brand-name">Wov3<sup>™</sup></span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="{{ routes.root_url }}">Home</a></li>
+        <li><a class="nav-link" href="{{ routes.all_products_collection_url }}">Shop</a></li>
+        <li><a class="nav-link" href="/pages/technology">Technology</a></li>
+        <li><a class="nav-link" href="/pages/fit-scanning">Fit & Scan</a></li>
+        <li><a class="nav-link" href="/pages/faq">FAQ</a></li>
+        <li><a class="nav-link" href="/pages/wholesale">Wholesale</a></li>
+        <li><a class="nav-link" href="/pages/about">About</a></li>
+        <li><a class="nav-link" href="/blogs/news">Blog</a></li>
+        <li><a class="nav-link" href="/pages/contact">Contact</a></li>
+      </ul>
+    </nav>
+    {% if section.settings.calendly_url != blank %}
+      <a class="nav-cta" href="{{ section.settings.calendly_url }}" target="_blank" rel="noopener">Request a fitting</a>
+    {% endif %}
+    <button class="nav-burger" type="button" aria-label="Menu" data-mobile-menu-open>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "url",
+      "id": "calendly_url",
+      "label": "Calendly URL",
+      "default": "https://calendly.com/lhu-wov3/30min"
+    }
+  ]
+}
+{% endschema %}
