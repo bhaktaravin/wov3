@@ -160,12 +160,15 @@ export const FEATURES = [
 ];
 
 export const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "collection", label: "Collection" },
-  { id: "technology", label: "Technology" },
-  { id: "blog", label: "Blog" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: 'home', label: 'Home' },
+  { id: 'shop', label: 'Shop' },
+  { id: 'technology', label: 'Technology' },
+  { id: 'fit', label: 'Fit & Scan' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'wholesale', label: 'Wholesale' },
+  { id: 'blog', label: 'Blog' },
+  { id: 'about', label: 'About' },
+  { id: 'press', label: 'Press' },
 ];
 
 

@@ -137,17 +137,21 @@ function Footer({ onNavigate }) {
           <div className="footer-col">
             <h4>Explore</h4>
             <ul>
-              <li><button className="link" onClick={() => onNavigate("collection")}>Collection</button></li>
+              <li><button className="link" onClick={() => onNavigate("shop")}>Shop</button></li>
               <li><button className="link" onClick={() => onNavigate("technology")}>Technology</button></li>
+              <li><button className="link" onClick={() => onNavigate("fit")}>Fit & Scan</button></li>
+              <li><button className="link" onClick={() => onNavigate("faq")}>FAQ</button></li>
+              <li><button className="link" onClick={() => onNavigate("wholesale")}>Wholesale</button></li>
+              <li><button className="link" onClick={() => onNavigate("press")}>Press</button></li>
               <li><button className="link" onClick={() => onNavigate("contact")}>Contact</button></li>
-              <li><button className="link" onClick={() => onNavigate("home")}>Lookbook</button></li>
             </ul>
           </div>
           <div className="footer-col">
             <h4>Programs</h4>
             <ul>
-              <li><button className="link" onClick={() => onNavigate("technology")}>Custom Orthotics</button></li>
-              <li><button className="link">Custom Fitting</button></li>
+              <li><button className="link" onClick={() => onNavigate("fit")}>Custom Orthotics</button></li>
+              <li><button className="link" onClick={() => openCalendly()}>Custom Fitting</button></li>
+              <li><button className="link" onClick={() => onNavigate("wholesale")}>B2B Partners</button></li>
             </ul>
           </div>
           <div className="footer-col">
@@ -251,44 +255,16 @@ function ProductGallery({ images, alt }) {
 }
 
 // ───────────────────────────────────────────────────────────
-// PromoBanner — top-of-page announcement bar
+// PromoBanner — value proposition (Phase 0.2 — no placeholder store banner)
 // ───────────────────────────────────────────────────────────
 function PromoBanner() {
-  const STORAGE_KEY = "wov3-promo-banner";
-  const PROMO_ID = "rendezvous-worldcup-2026"; // bump this to re-show after dismissals
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    let state = {};
-    try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
-    if (state.dismissedId !== PROMO_ID) setOpen(true);
-  }, []);
-
-  const close = () => {
-    setOpen(false);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ dismissedId: PROMO_ID })); } catch (e) {}
-  };
-
-  if (!open) return null;
   return (
-    <div className="promo-banner promo-banner--event" role="region" aria-label="Wov3 × The Rendezvous pop-up event">
+    <div className="promo-banner promo-banner--value" role="region" aria-label="Wov3 value proposition">
       <div className="promo-banner-inner">
-        <span className="promo-banner-tag">Wov3 × The Rendezvous</span>
-        <span className="promo-banner-text">
-          <strong>World Cup Pop-Up Experience</strong>
-          <em className="promo-banner-sub">
-            French cuisine · curated wines · live World Cup energy · unexpected surprises
-          </em>
+        <span className="promo-banner-text promo-banner-text--center">
+          <strong>3D-printed recovery footwear</strong>
+          <em className="promo-banner-sub"> — printed to your feet, not assembled in a factory.</em>
         </span>
-        <a
-          className="promo-banner-cta"
-          href="https://maps.app.goo.gl/MuZ25bxy1ZkkE6PUA"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Get directions <span aria-hidden="true">→</span>
-        </a>
-        <button className="promo-banner-close" onClick={close} aria-label="Dismiss event banner">×</button>
       </div>
     </div>
   );
