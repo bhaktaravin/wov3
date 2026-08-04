@@ -2,7 +2,13 @@ import { useEffect } from 'react';
 import { useShop } from '../shop/ShopProvider';
 
 export function ShopBanner() {
-  const { shopifyLive } = useShop();
+  const { shopifyLive, shopifyConfigured } = useShop();
+
+  const label = shopifyLive
+    ? 'Live shop — checkout powered by Shopify'
+    : shopifyConfigured
+      ? 'Demo mode — Shopify credentials present but not connected'
+      : 'Demo mode — add Shopify credentials to enable checkout';
 
   return (
     <div
@@ -23,6 +29,7 @@ export function ShopBanner() {
         border: '1px solid var(--border)',
         background: 'var(--bg-elev)',
         color: shopifyLive ? 'var(--accent)' : 'var(--fg-mute)',
+        maxWidth: 'min(360px, calc(100vw - 32px))',
       }}
     >
       <span
@@ -31,11 +38,10 @@ export function ShopBanner() {
           height: 8,
           borderRadius: '50%',
           background: shopifyLive ? 'var(--accent)' : 'var(--fg-dim)',
+          flexShrink: 0,
         }}
       />
-      {shopifyLive
-        ? 'Live shop — checkout powered by Shopify'
-        : 'Demo mode — add Shopify credentials to enable checkout'}
+      {label}
     </div>
   );
 }
