@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useCallback, Fragment } from 'react';
 import { NAV_ITEMS } from '../data/site-data';
 import { openCalendly } from '../lib/calendly';
+import { useAuth } from '../auth/AuthProvider';
 
 // ---------- Hooks ----------
 function useScrollReveal() {
@@ -58,6 +59,7 @@ function useScrollReveal() {
 // ---------- Components ----------
 function Nav({ route, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user } = useAuth();
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -86,6 +88,13 @@ function Nav({ route, onNavigate }) {
               ))}
             </ul>
           </nav>
+          <button
+            className="nav-account"
+            aria-current={route === 'account' || route === 'login' ? 'page' : undefined}
+            onClick={() => onNavigate(user ? 'account' : 'login')}
+          >
+            {user ? user.name.split(' ')[0] : 'Log in'}
+          </button>
           <button className="nav-cta" onClick={() => openCalendly()}>Request a fitting</button>
           <button className="nav-burger" onClick={() => setMenuOpen(true)} aria-label="Menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -113,6 +122,9 @@ function Nav({ route, onNavigate }) {
               {n.label}
             </button>
           ))}
+          <button onClick={() => { onNavigate(user ? 'account' : 'login'); setMenuOpen(false); }}>
+            {user ? `${user.name.split(' ')[0]} — Account` : 'Log in'}
+          </button>
         </nav>
       </div>
     </Fragment>
@@ -165,6 +177,7 @@ function Footer({ onNavigate }) {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Wov3 Studio. All rights reserved.</span>
+          <span>📱 Wov3 mobile app — coming soon</span>
         </div>
       </div>
     </footer>

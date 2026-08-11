@@ -21,6 +21,7 @@ import {
   ConditionsPage,
   TeamMemberPage,
 } from './pages/Pages';
+import { LoginPage, ProfilePage } from './pages/AccountPages';
 import { AEO_PRODUCTS, CONTENT_PAGES } from './data/aeo-content';
 
 const STATIC_ROUTES = [
@@ -39,6 +40,8 @@ const STATIC_ROUTES = [
   'team-bruce',
   'team-philip',
   'team-lucy',
+  'login',
+  'account',
   // legacy alias
   'collection',
 ] as const;
@@ -94,6 +97,8 @@ export default function App() {
     if (route === 'about') return <AboutPage onNavigate={onNavigate} />;
     if (route === 'contact') return <ContactPage onNavigate={onNavigate} />;
     if (route === 'conditions') return <ConditionsPage onNavigate={onNavigate} />;
+    if (route === 'login') return <LoginPage onNavigate={onNavigate} />;
+    if (route === 'account') return <ProfilePage onNavigate={onNavigate} />;
     if (route.startsWith('team-')) {
       return <TeamMemberPage onNavigate={onNavigate} memberId={memberId!} />;
     }
@@ -127,6 +132,8 @@ function routeTitle(route: string): string {
     blog: 'Blog — Wov3',
     about: 'About — Wov3',
     contact: 'Contact — Wov3',
+    login: 'Log In — Wov3',
+    account: 'Your Account — Wov3',
   };
   if (map[route]) return map[route];
   const product = AEO_PRODUCTS.find((p) => p.route === route);
