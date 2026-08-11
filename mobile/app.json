@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Wov3",
+    "slug": "wov3-mobile",
+    "scheme": "wov3",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wov3.app"
+    },
+    "android": {
+      "package": "com.wov3.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
