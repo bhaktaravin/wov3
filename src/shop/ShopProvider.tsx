@@ -31,7 +31,6 @@ interface ShopContextValue {
 
 const SKU_TO_ID: Record<string, string> = {
   'WV-1': 'wv-1',
-  'WV-2': 'wv-2',
   'WV-3': 'wv-3',
   CUSTOM: 'wv-4',
 };

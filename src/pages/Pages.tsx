@@ -1274,14 +1274,6 @@ function BlogPage({ onNavigate }) {
                 This makes them ideal for people who spend hours on their feet, whether at work or home. The durable design ensures they stand up to daily wear, while the breathable material keeps your feet feeling fresh. For all-day comfort, the WV-3 is a perfect fit.
               </p>
 
-              <h3>WV-2 Running Shoes for Versatility</h3>
-              <p>
-                If versatility is what you need, look no further than the WV-2 Running Shoes. These shoes are crafted to handle everything, from your morning run to errands around town. They feature the same elastomeric mesh and shock-absorbing tech as other Wov3 models, ensuring comfort and support with every step.
-              </p>
-              <p>
-                But what makes them truly versatile is their ability to adapt to different activities. Whether you're hitting the track or the grocery store, these shoes provide the cushioning and flexibility you need. Ready for anything your day throws at you, the WV-2 is your versatile companion.
-              </p>
-
               <div className="blog-post-cta">
                 <button className="btn-primary" onClick={() => onNavigate("collection")}>
                   Explore the collection <span aria-hidden="true">→</span>

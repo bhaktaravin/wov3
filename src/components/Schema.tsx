@@ -8,7 +8,7 @@ export function OrganizationSchema() {
     url: 'https://wov3.com',
     logo: 'https://wov3.com/assets/wv1-side.webp',
     description:
-      'Wov3 makes 3D-printed recovery footwear — open-cell TPU lattice slides, running shoes, massage clogs, and custom insoles printed to your feet, not assembled in a factory.',
+      'Wov3 makes 3D-printed recovery footwear — open-cell TPU lattice slides, massage clogs, and custom insoles printed to your feet, not assembled in a factory.',
     email: 'Lhu@wov3.com',
     sameAs: [
       'https://www.instagram.com/wov3inc',

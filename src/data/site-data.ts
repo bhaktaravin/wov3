@@ -76,21 +76,6 @@ export const PRODUCTS: CatalogProduct[] = [
     ],
   },
   {
-    sku: "WV-2",
-    skuLabel: "WV-2 Running Shoes",
-    name: "Performance Recovery Design",
-    image: "/assets/wv2.jpg?v=2",
-    shopUrl: "https://wov3.com/products/wv2",
-    short: "Distance running shoes with a 3D-printed midsole that distributes force at every step.",
-    long: "Wov3 micro-lattice geometry replaces traditional foam in the midsole. The result is a responsive ride that holds its shape over hundreds of kilometers, designed for athletes who train hard and recover harder.",
-    specs: [
-      ["Midsole", "Open Lattice 3D"],
-      ["Drop", "6 mm"],
-      ["Weight", "248 g / size 9"],
-      ["Use", "Daily mileage, long runs"],
-    ],
-  },
-  {
     sku: "WV-3",
     skuLabel: "WV-3 Massage Clogs",
     name: "Acupressure Recovery Technology",

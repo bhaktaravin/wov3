@@ -22,7 +22,6 @@ function nextId(): string {
 function findProductByIntent(q: string): CatalogProduct | undefined {
   const checks: Array<[RegExp, string]> = [
     [/wv-?1\b|wv1|recovery slide|slide/, 'WV-1'],
-    [/wv-?2\b|wv2|running/, 'WV-2'],
     [/wv-?3\b|wv3|massage|clog/, 'WV-3'],
     [/wv-?4\b|wv4|insole|custom/, 'CUSTOM'],
   ];
@@ -91,7 +90,7 @@ function buildSystemPrompt(): string {
   const productLines =
     productContext.length > 0
       ? productContext.map((p) => `${p.skuLabel} (${p.price ?? 'see collection'})`).join('; ')
-      : 'WV-1 Recovery Slides, WV-2 Running Shoes, WV-3 Massage Clogs, Custom 3D Insoles';
+      : 'WV-1 Recovery Slides, WV-3 Massage Clogs, Custom 3D Insoles';
 
   return `You are the Wov3 AI shopping guide for a 3D-printed recovery footwear brand.
 Products: ${productLines}.

@@ -25,7 +25,6 @@ export interface ShopifyProductNode {
 
 const WV_PATTERNS: Array<{ id: string; patterns: RegExp[] }> = [
   { id: 'wv-1', patterns: [/wv-?1\b/i, /recovery.?slide/i] },
-  { id: 'wv-2', patterns: [/wv-?2\b/i, /running.?shoe/i] },
   { id: 'wv-3', patterns: [/wv-?3\b/i, /massage.?clog/i] },
   { id: 'wv-4', patterns: [/wv-?4\b/i, /custom.?insole/i, /\binsole/i] },
 ];

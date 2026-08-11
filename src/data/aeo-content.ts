@@ -22,7 +22,7 @@ export interface AeoProduct {
 }
 
 export const BRAND_ANSWER =
-  'Wov3 makes 3D-printed recovery footwear — open-cell TPU lattice shoes and custom insoles printed to your feet, not assembled from foam in a factory. Three core pieces cover everyday recovery (WV-1), performance mileage (WV-2), and acupressure downtime (WV-3), plus scan-to-print custom insoles.';
+  'Wov3 makes 3D-printed recovery footwear — open-cell TPU lattice shoes and custom insoles printed to your feet, not assembled from foam in a factory. Two core pieces cover everyday recovery (WV-1) and acupressure downtime (WV-3), plus scan-to-print custom insoles.';
 
 export const VALUE_PROP =
   '3D-printed recovery footwear — printed to your feet, not assembled in a factory.';
@@ -46,22 +46,22 @@ export const FAQ_HUB: FaqItem[] = [
   {
     category: 'products',
     q: 'What is Wov3?',
-    a: 'Wov3 is a 3D-printed recovery footwear brand. We print open-cell TPU lattice slides, running shoes, massage clogs, and custom insoles — designed for post-training recovery, long days on your feet, and personalized arch support.',
+    a: 'Wov3 is a 3D-printed recovery footwear brand. We print open-cell TPU lattice slides, massage clogs, and custom insoles — designed for post-training recovery, long days on your feet, and personalized arch support.',
   },
   {
     category: 'products',
-    q: 'What is the difference between WV-1, WV-2, and WV-3?',
-    a: 'WV-1 is an everyday recovery slip-on for after training or long shifts. WV-2 is a performance running shoe with a 3D-printed midsole. WV-3 is a massage clog with acupressure-inspired nodes for downtime recovery.',
+    q: 'What is the difference between WV-1 and WV-3?',
+    a: 'WV-1 is an everyday recovery slip-on for after training or long shifts. WV-3 is a massage clog with acupressure-inspired nodes for downtime recovery.',
   },
   {
     category: 'products',
     q: 'Are Wov3 shoes good for recovery after running?',
-    a: 'Yes. WV-1 recovery slides are built for post-run pressure relief; many athletes slip them on after mileage to reduce plantar load. For active training, WV-2 carries a responsive lattice midsole.',
+    a: 'Yes. WV-1 recovery slides are built for post-run pressure relief; many athletes slip them on after mileage to reduce plantar load.',
   },
   {
     category: 'products',
     q: 'Do Wov3 shoes have a massage footbed?',
-    a: 'WV-3 Massage Clogs feature textured stimulation nodes mapped to reflexology zones for parasympathetic recovery. WV-1 and WV-2 prioritize lattice cushioning rather than acupressure nodes.',
+    a: 'WV-3 Massage Clogs feature textured stimulation nodes mapped to reflexology zones for parasympathetic recovery. WV-1 prioritizes lattice cushioning rather than acupressure nodes.',
   },
   {
     category: 'products',
@@ -111,7 +111,7 @@ export const FAQ_HUB: FaqItem[] = [
   {
     category: 'shipping',
     q: 'What is your return policy?',
-    a: 'Standard WV-1, WV-2, and WV-3 pairs offer a 30-day return window when unworn and in original condition. Custom scan-printed insoles are made to order — contact us if fit needs adjustment.',
+    a: 'Standard WV-1 and WV-3 pairs offer a 30-day return window when unworn and in original condition. Custom scan-printed insoles are made to order — contact us if fit needs adjustment.',
   },
   {
     category: 'shipping',
@@ -195,49 +195,6 @@ export const AEO_PRODUCTS: AeoProduct[] = [
     updated: 'July 15, 2026',
   },
   {
-    id: 'wv-2',
-    sku: 'WV-2',
-    route: 'product-wv-2',
-    title: 'WV-2 Running Shoes',
-    whoFor: 'Runners who want a 3D-printed midsole that holds shape over daily mileage and long runs.',
-    whatIsIt:
-      'WV-2 is Wov3’s performance running shoe. A 3D-printed open-lattice midsole replaces traditional foam so force distributes at every step and the ride stays responsive over hundreds of kilometers.',
-    image: '/assets/wv2.jpg',
-    useCases: [
-      { title: 'Daily mileage', body: 'Responsive lattice midsole for athletes stacking weekday kilometers.' },
-      { title: 'Long runs', body: 'Geometry tuned to distribute force rather than pack out like soft foam.' },
-      { title: 'Athletes who recover harder', body: 'Pair WV-2 for the run with WV-1 after — a full printed recovery system.' },
-      { title: 'Hot-weather training', body: 'Open midsole structure vents better than closed foam slabs.' },
-      { title: 'Form-stable ride', body: 'Printed cells hold geometry longer than foams that lose rebound in months.' },
-      { title: 'Lab-validated builds', body: 'Pieces are pressure-mapped and force-plate checked before release.' },
-    ],
-    vsFoam: [
-      ['Midsole', 'Open Lattice 3D TPU', 'EVA / PEBA foam'],
-      ['Pack-out', 'Holds cell geometry longer', 'Can lose rebound fast'],
-      ['Airflow', 'Open structure', 'Closed foam'],
-      ['Weight (sz 9)', '~248 g', 'Varies widely'],
-      ['Drop', '6 mm', 'Brand-dependent'],
-    ],
-    faqs: [
-      { category: 'products', q: 'What is WV-2?', a: 'WV-2 is a performance running shoe with a 3D-printed lattice midsole for daily mileage and long runs.' },
-      { category: 'products', q: 'Is WV-2 a recovery slide?', a: 'No. WV-2 is for running. Use WV-1 or WV-3 for post-session recovery.' },
-      { category: 'sizing', q: 'How does WV-2 fit?', a: 'True to size for most runners. Confirm with live Shopify sizing once inventory is linked.' },
-      { category: 'tech', q: 'Why a printed midsole?', a: 'Micro-lattice distributes force and resists the pack-out curve of soft foams.' },
-      { category: 'care', q: 'How do I clean WV-2?', a: 'Wipe or rinse mud off the lattice; air-dry. Avoid high-heat dryers.' },
-      { category: 'products', q: 'Who should buy WV-2 vs WV-1?', a: 'Choose WV-2 for running sessions; WV-1 for after. Many athletes own both.' },
-      { category: 'wholesale', q: 'Team / club wholesale?', a: 'Yes — contact Wholesale for team packs and custom colorways.' },
-      { category: 'tech', q: 'What is the drop?', a: 'WV-2 is specified at 6 mm drop with open-lattice midsole construction.' },
-    ],
-    specs: [
-      ['Midsole', 'Open Lattice 3D'],
-      ['Drop', '6 mm'],
-      ['Weight', '248 g / size 9'],
-      ['Use', 'Daily mileage, long runs'],
-    ],
-    wholesaleBlurb: 'Performance pairs for clubs and run crews — printed to order so you are not stuck with deadstock sizes.',
-    updated: 'July 15, 2026',
-  },
-  {
     id: 'wv-3',
     sku: 'WV-3',
     route: 'product-wv-3',
@@ -305,7 +262,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     title: 'Recovery shoes for runners after long runs',
     h1: 'Recovery shoes for runners after long runs',
     answer:
-      'After a long run, switch into a breathable 3D-printed recovery slide like Wov3 WV-1 to unload plantar pressure while foam slides often trap heat and odor. Pair with WV-2 for the run itself if you want a printed midsole on mileage days.',
+      'After a long run, switch into a breathable 3D-printed recovery slide like Wov3 WV-1 to unload plantar pressure while foam slides often trap heat and odor.',
     updated: 'July 15, 2026',
     bullets: [
       '−38% peak plantar pressure vs standard EVA in lab testing (lattice geometry)',
@@ -323,7 +280,7 @@ export const CONTENT_PAGES: ContentPage[] = [
       },
     ],
     faqs: [
-      { category: 'products', q: 'Best Wov3 shoe after a long run?', a: 'WV-1 recovery slides for after; WV-2 if you mean the shoe you run in.' },
+      { category: 'products', q: 'Best Wov3 shoe after a long run?', a: 'WV-1 recovery slides — slip them on once you are done to unload plantar pressure.' },
       { category: 'products', q: 'Can I race in WV-1?', a: 'No — WV-1 is recovery footwear, not a racing flat.' },
     ],
     ctaProductRoute: 'product-wv-1',
@@ -416,24 +373,23 @@ export const CONTENT_PAGES: ContentPage[] = [
     id: 'compare-which',
     route: 'compare-which',
     kind: 'comparison',
-    title: 'WV-1 vs WV-2 vs WV-3 — which Wov3 is right?',
+    title: 'WV-1 vs WV-3 — which Wov3 is right?',
     h1: 'Which Wov3 is right for you?',
     answer:
-      'Choose WV-1 for everyday post-training recovery, WV-2 for running mileage, and WV-3 for massage-footbed downtime. Custom insoles layer under any pair when you need scan-matched arch support.',
+      'Choose WV-1 for everyday post-training recovery, and WV-3 for massage-footbed downtime. Custom insoles layer under any pair when you need scan-matched arch support.',
     updated: 'July 15, 2026',
     bullets: [
       'WV-1 — recovery slip-on (after sport / after shift)',
-      'WV-2 — performance runner (during sport)',
       'WV-3 — massage clog (evening / wellness)',
     ],
     sections: [
       {
         title: 'Quick chooser',
-        body: 'Sore after workouts or shifts → WV-1. Need a daily trainer → WV-2. Want acupressure-style downtime → WV-3. Chronic arch issues → add a custom insole scan.',
+        body: 'Sore after workouts or shifts → WV-1. Want acupressure-style downtime → WV-3. Chronic arch issues → add a custom insole scan.',
       },
     ],
     faqs: [
-      { category: 'products', q: 'Can I own more than one?', a: 'Yes — many athletes run in WV-2 and recover in WV-1 or WV-3.' },
+      { category: 'products', q: 'Can I own more than one?', a: 'Yes — many athletes rotate between WV-1 and WV-3 depending on the day.' },
     ],
     ctaProductRoute: 'shop',
     ctaLabel: 'Browse the collection',

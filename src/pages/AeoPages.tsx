@@ -180,7 +180,7 @@ export function ShopPage({ onNavigate }: { onNavigate: NavFn }) {
         <h1 className="page-head-title reveal" data-delay="1">
           The Wov3 recovery <em>collection.</em>
         </h1>
-        <AnswerBlock text="Wov3’s shop includes WV-1 recovery slides, WV-2 running shoes, WV-3 massage clogs, and custom 3D-printed insoles — each built around open-cell lattice geometry for a specific stage of recovery." />
+        <AnswerBlock text="Wov3’s shop includes WV-1 recovery slides, WV-3 massage clogs, and custom 3D-printed insoles — each built around open-cell lattice geometry for a specific stage of recovery." />
         <Updated date="July 15, 2026" />
       </section>
 

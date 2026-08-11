@@ -56,16 +56,6 @@ export const PRODUCTS: Product[] = [
     badge: 'Best Seller',
   },
   {
-    id: 'wv-2',
-    name: 'WV-2',
-    tagline: 'Running Shoes',
-    description:
-      'Engineered for performance with HALS-printed midsoles that adapt to your stride. Lightweight, responsive, and built to go the distance.',
-    category: 'Performance',
-    price: 'From $149',
-    features: ['Responsive energy return', 'Lightweight construction', 'All-day durability'],
-  },
-  {
     id: 'wv-3',
     name: 'WV-3',
     tagline: 'Massage Clogs',
@@ -146,20 +136,18 @@ export const CHAT_KNOWLEDGE = {
   responses: {
     'wv-1':
       'WV-1 Recovery Slides are our best seller — a slip-on with 3D-printed elastomeric mesh that molds to your foot. Perfect for post-workout recovery or everyday comfort. Starting at $89.',
-    'wv-2':
-      'WV-2 Running Shoes feature HALS-printed responsive midsoles for energy return on every stride. Lightweight and durable — built for performance. Starting at $149.',
     'wv-3':
       'WV-3 Massage Clogs have an integrated massage footbed that stimulates pressure points, improves circulation, and reduces post-activity fatigue. Starting at $119.',
     'wv-4':
       'WV-4 Custom Insoles start with a quick 3D foot scan. We model lattice density to your gait and print a tailored insole for personalized arch support. Starting at $79.',
     compare:
-      'Here\'s a quick comparison:\n• WV-1 — Recovery slides, best for post-workout ($89)\n• WV-2 — Running shoes, performance-focused ($149)\n• WV-3 — Massage clogs, active recovery ($119)\n• WV-4 — Custom insoles, scan-to-print fit ($79)\n\nFor recovery after sports, WV-1 or WV-3. For running, WV-2. For personalized support, WV-4.',
+      'Here\'s a quick comparison:\n• WV-1 — Recovery slides, best for post-workout ($89)\n• WV-3 — Massage clogs, active recovery ($119)\n• WV-4 — Custom insoles, scan-to-print fit ($79)\n\nFor recovery after sports, WV-1 or WV-3. For personalized support, WV-4.',
     hals: 'HALS (High-Accuracy Layering System) is our ultrafast 3D printing technology. It enables complex lattice structures that return energy, cushion impact, and adapt to your foot — something traditional molding can\'t achieve. It\'s also more sustainable since we print on demand.',
     custom:
       'Custom insole process: 1) Quick 3D foot scan captures your geometry. 2) We analyze your gait and arch. 3) Lattice density is tuned to your needs. 4) Your WV-4 insole is printed and shipped. Takes about 2 weeks from scan to delivery.',
     sizing:
       'WV-1 through WV-3 run true to size. If between sizes, we recommend sizing up for recovery slides. WV-4 custom insoles are made to your exact scan — no sizing guesswork. We offer 30-day returns on standard products.',
     default:
-      'Great question! Wov3 specializes in 3D-printed footwear using HALS technology. Our lineup includes recovery slides (WV-1), running shoes (WV-2), massage clogs (WV-3), and custom insoles (WV-4). Ask me about any product or our technology!',
+      'Great question! Wov3 specializes in 3D-printed footwear using HALS technology. Our lineup includes recovery slides (WV-1), massage clogs (WV-3), and custom insoles (WV-4). Ask me about any product or our technology!',
   } as Record<string, string>,
 };
