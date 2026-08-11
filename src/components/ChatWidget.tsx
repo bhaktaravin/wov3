@@ -81,9 +81,7 @@ export function ChatWidget() {
               <div className="chat-avatar">W3</div>
               <div>
                 <h3>Wov3 AI Guide</h3>
-                <span className="chat-status">
-                  {import.meta.env.VITE_OPENAI_API_KEY ? 'GPT online' : 'Online · product guide'}
-                </span>
+                <span className="chat-status">Online · AI shopping guide</span>
               </div>
             </div>
             <button type="button" className="chat-minimize" aria-label="Minimize chat" onClick={() => setOpen(false)}>

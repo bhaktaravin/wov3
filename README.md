@@ -24,10 +24,27 @@ Copy `.env.example` to `.env.local` and fill in the values you need:
 
 | Variable | Required | Description |
 |----------|----------|-------------|
+| `ANTHROPIC_API_KEY` | For AI chat | Server-side only — set in your Vercel project's Environment Variables, never in a file that ships to the client |
 | `VITE_SHOPIFY_STORE_DOMAIN` | For live shop | Your Shopify store domain, e.g. `your-store.myshopify.com` |
 | `VITE_SHOPIFY_STOREFRONT_ACCESS_TOKEN` | For live shop | Storefront API public access token |
 
 Restart the dev server after changing env vars.
+
+## AI chat guide
+
+The chat widget (`src/components/ChatWidget.tsx`, `src/chat/chat-agent.ts`) posts to `/api/chat`, a Vercel edge function (`api/chat.ts`) that calls the Anthropic Messages API using `ANTHROPIC_API_KEY`. The key stays server-side and is never bundled into client JS.
+
+- **With `ANTHROPIC_API_KEY` set:** replies come from Claude (`claude-haiku-4-5-20251001`), grounded with a system prompt describing the current product catalog.
+- **Without it, or if the request fails:** the widget falls back to a small rule-based FAQ matcher (`matchIntent` in `chat-agent.ts`), so the chat still answers basic product/sizing/technology questions with zero backend.
+
+To test the AI path locally you need Vercel's dev server (which emulates `/api` functions), not plain `vite dev`:
+
+```bash
+npm install -g vercel   # once
+vercel dev
+```
+
+Then add `ANTHROPIC_API_KEY` to `.env.local` for local testing, and to the Vercel project's Environment Variables for production.
 
 ## Getting a Storefront API token
 
@@ -65,10 +82,12 @@ VITE_SHOPIFY_STOREFRONT_ACCESS_TOKEN=shpat_xxxxxxxxxxxx
 
 ```
 wov3/
+├── api/chat.ts              # Vercel edge function — calls Anthropic with server-side key
 ├── public/assets/          # Product & athlete images from wov3.com
 ├── src/
 │   ├── App.tsx             # Hash routing (home, collection, technology, …)
-│   ├── components/         # Nav, Footer, LatticeLab, PromoBanner
+│   ├── chat/chat-agent.ts  # Chat state + calls /api/chat, falls back to rule-based FAQ
+│   ├── components/         # Nav, Footer, LatticeLab, PromoBanner, ChatWidget
 │   ├── data/site-data.ts   # Products, athletes, partners, features
 │   ├── pages/Pages.tsx     # All page components
 │   ├── shop/ShopProvider.tsx  # Shopify catalog + checkout

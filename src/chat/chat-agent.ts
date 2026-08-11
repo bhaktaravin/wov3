@@ -152,8 +152,7 @@ export class ChatAgent {
 
     await new Promise((r) => setTimeout(r, 500 + Math.random() * 400));
 
-    const apiKey = import.meta.env.VITE_OPENAI_API_KEY?.trim();
-    const reply = apiKey ? await this.callOpenAI(trimmed, apiKey) : matchIntent(trimmed);
+    const reply = await this.callBackendAI(trimmed);
 
     this.typing = false;
     this.messages.push({
@@ -165,31 +164,27 @@ export class ChatAgent {
     this.notify();
   }
 
-  private async callOpenAI(userMessage: string, apiKey: string): Promise<string> {
+  private async callBackendAI(userMessage: string): Promise<string> {
     try {
-      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'gpt-4o-mini',
+          system: buildSystemPrompt(),
           messages: [
-            { role: 'system', content: buildSystemPrompt() },
             ...this.messages.slice(-6).map((m) => ({
               role: m.role,
               content: m.content,
             })),
             { role: 'user', content: userMessage },
           ],
-          max_tokens: 300,
         }),
       });
 
       if (!res.ok) throw new Error('API error');
       const data = await res.json();
-      return data.choices?.[0]?.message?.content ?? matchIntent(userMessage);
+      const reply = typeof data.reply === 'string' ? data.reply.trim() : '';
+      return reply || matchIntent(userMessage);
     } catch {
       return matchIntent(userMessage);
     }
