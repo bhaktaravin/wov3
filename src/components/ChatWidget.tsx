@@ -91,6 +91,10 @@ export function ChatWidget() {
             </button>
           </div>
 
+          <div className="chat-disclaimer">
+            AI-assisted answers only — I can help you find the right shoe or explain sizing, but I can't place orders, process payments, or change your account. Every purchase and account action is handled by you, our team, or Shopify checkout.
+          </div>
+
           <div className="chat-messages" ref={listRef}>
             {messages.map((m) => (
               <div key={m.id} className={`chat-msg chat-msg--${m.role}`}>

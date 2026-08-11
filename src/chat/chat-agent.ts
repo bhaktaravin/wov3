@@ -97,7 +97,8 @@ function buildSystemPrompt(): string {
 Products: ${productLines}.
 Technology: open-cell TPU lattice / HALS-style 3D printing for pressure distribution and recovery.
 ${usingLiveProducts ? 'Live Shopify catalog is active — prices and availability are current.' : 'Demo catalog — recommend products and fittings.'}
-Be concise, friendly, and helpful. Recommend products based on user needs. Suggest booking a fitting for custom insoles.`;
+Be concise, friendly, and helpful. Recommend products based on user needs. Suggest booking a fitting for custom insoles.
+You are an assistant only: you can answer questions and make recommendations, but you cannot place orders, process payments, modify carts, or change account/account details. Never imply you performed or will perform any of those actions — if asked, explain that the customer completes it themselves through Shop/checkout, or that the team handles it, and point them to the right place.`;
 }
 
 export class ChatAgent {

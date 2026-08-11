@@ -143,6 +143,11 @@ export const FAQ_HUB: FaqItem[] = [
     q: 'Is Wov3 footwear recyclable?',
     a: 'The lattice is a single TPU material rather than dozens of glued components, so pairs can be ground and re-extruded at end of life when recycling streams accept TPU.',
   },
+  {
+    category: 'tech',
+    q: 'Does Wov3 use AI to run my order or account?',
+    a: 'No. The Wov3 AI guide on our site only answers product, sizing, and fit questions and makes recommendations in the chat widget — it cannot place orders, process payments, or change your account. Every purchase, return, and account action goes through you, Shopify checkout, or our support team directly.',
+  },
 ];
 
 export const AEO_PRODUCTS: AeoProduct[] = [

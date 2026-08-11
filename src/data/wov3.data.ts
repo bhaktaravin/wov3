@@ -135,7 +135,7 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const CHAT_KNOWLEDGE = {
   greeting:
-    "Hi! I'm the Wov3 AI guide. I can help you find the perfect shoe, explain our HALS 3D printing technology, or answer questions about custom insoles. What would you like to know?",
+    "Hi! I'm the Wov3 AI guide. I can help you find the perfect shoe, explain our HALS 3D printing technology, or answer questions about custom insoles. I only answer and recommend — placing orders, payments, and account changes are always up to you. What would you like to know?",
   quickActions: [
     'Tell me about WV-1',
     'Compare all products',
