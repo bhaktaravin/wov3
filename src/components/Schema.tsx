@@ -6,7 +6,7 @@ export function OrganizationSchema() {
     name: 'Wov3',
     legalName: 'Wov3 Studio',
     url: 'https://wov3.com',
-    logo: 'https://wov3.com/assets/wv1-side.webp',
+    logo: 'https://wov3.com/assets/wov3-logo-mark.png',
     description:
       'Wov3 makes 3D-printed recovery footwear — open-cell TPU lattice slides, massage clogs, and custom insoles printed to your feet, not assembled in a factory.',
     email: 'Lhu@wov3.com',

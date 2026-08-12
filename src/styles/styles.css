@@ -118,14 +118,9 @@ button { font-family: inherit; }
   min-height: 44px;
 }
 .brand-mark {
-  width: 32px; height: 32px;
-  display: grid; place-items: center;
-  border-radius: 10px;
-  background: var(--fg);
-  color: var(--bg);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  font-size: 14px;
+  height: 28px;
+  width: auto;
+  display: block;
 }
 .brand-name {
   font-weight: 700;

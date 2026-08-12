@@ -70,7 +70,7 @@ function Nav({ route, onNavigate }) {
       <header className="nav">
         <div className="container nav-inner">
           <button className="brand" onClick={() => onNavigate("home")} aria-label="Wov3 home">
-            <span className="brand-mark">W</span>
+            <img src="/assets/wov3-logo-mark.png" alt="" className="brand-mark" />
             <span className="brand-name">Wov3<sup>™</sup></span>
           </button>
           <nav>
@@ -107,7 +107,7 @@ function Nav({ route, onNavigate }) {
       <div className={"mobile-menu" + (menuOpen ? " open" : "")} aria-hidden={!menuOpen}>
         <div className="mobile-menu-head">
           <button className="brand" onClick={() => { onNavigate("home"); setMenuOpen(false); }}>
-            <span className="brand-mark">W</span>
+            <img src="/assets/wov3-logo-mark.png" alt="" className="brand-mark" />
             <span className="brand-name">Wov3<sup>™</sup></span>
           </button>
           <button className="nav-burger" onClick={() => setMenuOpen(false)} aria-label="Close menu">
@@ -138,7 +138,7 @@ function Footer({ onNavigate }) {
         <div className="footer-grid">
           <div className="footer-col">
             <button className="brand" onClick={() => onNavigate("home")}>
-              <span className="brand-mark">W</span>
+              <img src="/assets/wov3-logo-mark.png" alt="" className="brand-mark" />
               <span className="brand-name">Wov3<sup>™</sup></span>
             </button>
             <p className="footer-bio">
